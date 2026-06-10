@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assumption Parish Local Services</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f6f8;
+}
+
+header {
+    background: #1e5eff;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+h2 {
+    color: #1e5eff;
+}
+
+button {
+    background: #1e5eff;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0d3fd1;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+input, textarea, select {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+#popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-box {
+    background: white;
+    padding: 20px;
+    width: 90%;
+    max-width: 400px;
+    border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Assumption Parish Local Services</h1>
+    <p>Get Free Quotes from Trusted Local Businesses</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>🏗️ Contractors</h2>
+        <p>Roofing, remodeling, concrete, and general construction.</p>
+        <button onclick="openForm('Contractor')">Get a Quote</button>
+    </div>
+
+    <div class="card">
+        <h2>🚗 Auto Services</h2>
+        <p>Repairs, tires, detailing, and mobile mechanics.</p>
+        <button onclick="openForm('Auto Service')">Get a Quote</button>
+    </div>
+
+    <div class="card">
+        <h2>🌿 Home Services</h2>
+        <p>Lawn care, pressure washing, pest control.</p>
+        <button onclick="openForm('Home Service')">Get a Quote</button>
+    </div>
+
+    <div class="card">
+        <h2>🍽️ Food & Local Shops</h2>
+        <p>Restaurants, food trucks, and local businesses.</p>
+        <button onclick="openForm('Food Business')">Get a Quote</button>
+    </div>
+
+</div>
+
+<!-- POPUP FORM -->
+<div id="popup">
+    <div class="popup-box">
+        <h3>Request a Quote</h3>
+
+        <form onsubmit="submitLead(event)">
+            <input type="text" id="name" placeholder="Your Name" required>
+            <input type="tel" id="phone" placeholder="Phone Number" required>
+            <textarea id="details" placeholder="What do you need done?" required></textarea>
+            <input type="hidden" id="category">
+
+            <button type="submit">Submit</button>
+            <button type="button" onclick="closeForm()">Close</button>
+        </form>
+    </div>
+</div>
+
+<script>
+function openForm(category){
+    document.getElementById("popup").style.display = "flex";
+    document.getElementById("category").value = category;
+}
+
+function closeForm(){
+    document.getElementById("popup").style.display = "none";
+}
+
+function submitLead(event){
+    event.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const phone = document.getElementById("phone").value;
+    const details = document.getElementById("details").value;
+    const category = document.getElementById("category").value;
+
+    // For now: save locally (you can upgrade later to email or database)
+    let leads = JSON.parse(localStorage.getItem("leads") || "[]");
+
+    leads.push({ name, phone, details, category, time: new Date() });
+
+    localStorage.setItem("leads", JSON.stringify(leads));
+
+    alert("Request submitted! A local provider will contact you soon.");
+
+    closeForm();
+}
+</script>
+
+</body>
+</html>
